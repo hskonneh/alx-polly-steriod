@@ -93,4 +93,17 @@ npm run dev
 
 The application will be available at `http://localhost:3000`.
 
+## Discovered Security Flaws and Remedies
+
+During the security audit, the following vulnerabilities were identified and addressed:
+
+### 1. Next.js Improper Middleware Redirect Handling (SSRF)
+
+-   **Vulnerability ID**: GHSA-4342-x723-ch2f
+-   **Severity**: Moderate
+-   **Description**: An improper middleware redirect handling vulnerability in Next.js could lead to Server-Side Request Forgery (SSRF). This flaw could allow an attacker to craft a malicious request that forces the server to make requests to internal or external resources without proper validation.
+-   **Remediation Steps**:
+    1.  **Updated Next.js**: The vulnerability was addressed by updating the `next` package to a version that includes the fix. This was achieved by running `npm audit fix`.
+    2.  **Middleware Configuration**: The `middleware.ts` file was updated to explicitly exclude authentication-related paths (`/auth`) from the matcher. This prevents unnecessary redirects and ensures that public-facing authentication pages are accessible without triggering unintended middleware behavior.
+
 Good luck, engineer! This is your chance to step into the shoes of a security professional and make a real impact on the quality and safety of this application. Happy hunting!
